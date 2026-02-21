@@ -1,0 +1,268 @@
+/* Participant Timeline Styles */
+.participant-timeline {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.timeline-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.metric-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metric-selector label {
+    font-size: 0.875rem;
+    color: #718096;
+}
+
+.metric-label {
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.timeline-info {
+    display: flex;
+    gap: 16px;
+}
+
+.timeline-info span {
+    font-size: 0.875rem;
+    color: #4a5568;
+}
+
+.timeline-chart {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.timeline-chart canvas {
+    display: block;
+    width: 100%;
+    height: 400px;
+    background: #fafbfc;
+    border-radius: 8px;
+}
+
+/* Timeline Tooltip */
+.timeline-tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tooltip-content {
+    background: #1a202c;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    min-width: 150px;
+}
+
+.tooltip-content strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.875rem;
+}
+
+.tooltip-content p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #a0aec0;
+}
+
+/* Timeline Legend */
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: #4a5568;
+}
+
+.legend-square {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+/* Timeline Controls Additional */
+.timeline-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.timeline-filter {
+    padding: 6px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    color: #4a5568;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.timeline-filter:hover {
+    border-color: #cbd5e0;
+}
+
+.timeline-filter.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+/* Export Controls */
+.timeline-export {
+    display: flex;
+    gap: 8px;
+}
+
+.export-btn {
+    padding: 6px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    color: #4a5568;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.export-btn:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+}
+
+/* Empty State */
+.timeline-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.timeline-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.timeline-empty h4 {
+    color: #4a5568;
+    font-size: 1.125rem;
+    margin-bottom: 8px;
+}
+
+.timeline-empty p {
+    color: #718096;
+    font-size: 0.875rem;
+    max-width: 300px;
+}
+
+/* Error State */
+.timeline-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.timeline-error-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.timeline-error h4 {
+    color: #e53e3e;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.timeline-error p {
+    color: #718096;
+    font-size: 0.875rem;
+}
+
+.retry-btn {
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.retry-btn:hover {
+    background: #5a67d8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timeline-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .timeline-chart canvas {
+        height: 300px;
+    }
+
+    .timeline-filters {
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+}

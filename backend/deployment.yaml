@@ -1,0 +1,161 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emotion-detection-backend
+  labels:
+    app: emotion-detection
+    component: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: emotion-detection
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: emotion-detection
+        component: backend
+    spec:
+      containers:
+      - name: backend
+        image: emotion-detection-backend:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: emotion-detection-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: emotion-detection-secrets
+              key: redis-url
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: emotion-detection-secrets
+              key: secret-key
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: model-storage
+          mountPath: /app/models
+      volumes:
+      - name: model-storage
+        persistentVolumeClaim:
+          claimName: model-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emotion-detection-backend-service
+spec:
+  selector:
+    app: emotion-detection
+    component: backend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 5000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emotion-detection-frontend
+  labels:
+    app: emotion-detection
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: emotion-detection
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: emotion-detection
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: emotion-detection-frontend:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emotion-detection-frontend-service
+spec:
+  selector:
+    app: emotion-detection
+    component: frontend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: emotion-detection-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+    nginx.ingress.kubernetes.io/websocket-services: "emotion-detection-backend-service"
+spec:
+  rules:
+  - host: emotion-detection.example.com
+    http:
+      paths:
+      - path: /api/
+        pathType: Prefix
+        backend:
+          service:
+            name: emotion-detection-backend-service
+            port:
+              number: 80
+      - path: /socket.io/
+        pathType: Prefix
+        backend:
+          service:
+            name: emotion-detection-backend-service
+            port:
+              number: 80
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: emotion-detection-frontend-service
+            port:
+              number: 80

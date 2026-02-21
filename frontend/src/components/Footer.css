@@ -1,0 +1,237 @@
+/* Professional Footer Styles */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    bottom: 0;
+    z-index: 999;
+}
+
+/* Left Section - Stats */
+.footer-left {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-icon {
+    font-size: 1rem;
+}
+
+.stat-value {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.stat-label {
+    color: #a0aec0;
+    font-size: 0.8rem;
+}
+
+/* Center Section */
+.footer-center {
+    flex: 1;
+    text-align: center;
+}
+
+.copyright {
+    color: #718096;
+    font-size: 0.8rem;
+}
+
+/* Right Section */
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.footer-btn {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 6px;
+    color: #a0aec0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.footer-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+/* Footer Dropdowns */
+.footer-dropdown {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 8px;
+    width: 280px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    animation: slideUp 0.2s ease;
+    z-index: 1001;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer-dropdown h4 {
+    color: #1a202c;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 16px;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Help Dropdown */
+.help-dropdown {
+    padding: 0;
+}
+
+.help-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.help-item:last-child {
+    border-bottom: none;
+}
+
+.help-item strong {
+    display: block;
+    color: #1a202c;
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+}
+
+.help-item p {
+    color: #718096;
+    font-size: 0.8rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* About Dropdown */
+.about-dropdown {
+    padding: 16px;
+}
+
+.about-dropdown p {
+    color: #4a5568;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+}
+
+.about-features {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+}
+
+.feature span:last-child {
+    color: #4a5568;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.version-info {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #a0aec0;
+    font-size: 0.75rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .footer-left {
+        gap: 16px;
+        order: 2;
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .footer-center {
+        order: 1;
+        flex: 100%;
+        margin-bottom: 4px;
+    }
+
+    .footer-right {
+        order: 3;
+    }
+
+    .stat-label {
+        display: none;
+    }
+
+    .footer-dropdown {
+        right: -40px;
+        width: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-stat {
+        gap: 4px;
+    }
+
+    .stat-icon {
+        font-size: 0.875rem;
+    }
+
+    .stat-value {
+        font-size: 0.8rem;
+    }
+
+    .footer-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+}
